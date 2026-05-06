@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Mark Buenaflor | Portfolio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Lexend:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #aceabe 0%, #b3d4fb 100%);
+            --card-bg: #f6fadb;
+            --accent-mint: #0c4c23;
+            --primary-slate: #334155;
+            --secondary-slate: #64748b;
+            --text-main: #1e293b;
+            --border-subtle: rgba(74, 222, 128, 0.2);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: var(--bg-gradient);
+            background-attachment: fixed;
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* --- NAVIGATION (Centered Logo and Links) --- */
+        header {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(15px);
+            padding: 20px 5%;
+            display: flex;
+            flex-direction: column; 
+            align-items: center;
+            gap: 15px;
+            border-bottom: 1px solid var(--border-subtle);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+
+        .header-logo { 
+            font-family: 'Lexend', sans-serif; 
+            font-size: 1.4em; 
+            font-weight: 700; 
+            color: var(--primary-slate);
+        }
+
+        nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        nav a { 
+            margin: 0 10px;
+            text-decoration: none; 
+            color: var(--secondary-slate); 
+            font-weight: 600; 
+            cursor: pointer; 
+            transition: 0.3s; 
+            font-size: 0.85em; 
+            text-transform: uppercase;
+        }
+        nav a:hover, nav a.active { color: var(--accent-mint); }
+
+        /* --- SECTIONS --- */
+        section, .container {
+            display: none; 
+            padding: 160px 8% 80px;
+            min-height: 100vh;
+            animation: fadeIn 0.5s ease-out;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+        }
+
+        .active-section { display: flex !important; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .card {
+            background: var(--card-bg);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.03);
+            transition: 0.3s;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .card:hover { transform: translateY(-5px); border-color: var(--accent-mint); }
+
+        /* --- HOME (Original Side Layout, Centered Button) --- */
+        .home-layout { 
+            display: flex; 
+            align-items: center; 
+            justify-content: space-between; 
+            width: 100%; 
+            max-width: 1100px; 
+            flex-wrap: wrap; 
+            gap: 40px; 
+            text-align: left;
+        }
+        .hero-text { flex: 1; min-width: 320px; }
+        .hero-text h1 { font-family: 'Lexend'; font-size: 3.5em; margin: 10px 0; color: var(--primary-slate); }
+        .hero-image img { 
+            width: 340px; 
+            height: 340px; 
+            border-radius: 50px; 
+            object-fit: cover; 
+            box-shadow: 20px 20px 60px #cad1d9, -20px -20px 60px #ffffff; 
+        }
+
+        .btn-container { width: 100%; display: flex; justify-content: center; margin-top: 40px; }
+        .btn { 
+            padding: 15px 35px; 
+            text-decoration: none; 
+            border-radius: 12px; 
+            font-weight: 600; 
+            background: var(--primary-slate); 
+            color: white; 
+            transition: 0.3s; 
+            cursor: pointer; 
+            border: none;
+            display: inline-block;
+        }
+        .btn:hover { background: var(--accent-mint); transform: scale(1.05); }
+
+        /* --- ABOUT (Grid Layout) --- */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 25px;
+            width: 100%;
+            max-width: 1000px;
+            text-align: left;
+        }
+
+        .skills-subgrid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        /* --- GALLERY (Responsive Grid) --- */
+        .gallery-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+            gap: 20px; 
+            width: 100%; 
+            max-width: 1100px; 
+        }
+        .gallery-img { 
+            width: 100%; 
+            border-radius: 15px; 
+            margin-bottom: 10px; 
+            object-fit: cover; 
+            height: 200px;
+        }
+
+        @media (max-width: 850px) {
+            header { padding: 15px 5%; }
+            .home-layout { text-align: center; justify-content: center; }
+            .hero-text { order: 2; }
+            .hero-image { order: 1; }
+            .about-grid, .skills-subgrid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-logo">My Diary</div>
+        <nav>
+            <a onclick="showSection('home')" id="link-home" class="active">Home</a>
+            <a onclick="showSection('about')" id="link-about">About</a>
+            <a onclick="showSection('diary')" id="link-diary">Diary</a>
+            <a onclick="showSection('gallery')" id="link-gallery">Gallery</a>
+            <a onclick="showSection('contact')" id="link-contact">Contact</a>
+        </nav>
+    </header>
+
+    <div id="home" class="container active-section">
+        <div class="home-layout">
+            <div class="hero-text">
+                <h2 style="color: var(--accent-mint); font-size: 1rem; letter-spacing: 2px; font-weight: 700;">BSIT STUDENT</h2>
+                <h1>John Mark A. Buenaflor</h1>
+                <p style="font-size: 1.2em; color: var(--secondary-slate); margin: 25px 0;">"Exploring the world of IT through hands-on projects, continuous learning, and a passion for building functional digital solutions."</p>
+                <div style="display: flex; justify-content: center; width: 100%;">
+                     <a onclick="showSection('about')" class="btn">Explore My Journey</a>
+                </div>
+            </div>
+            <div class="hero-image">
+                <img src="10.png" alt="John Mark Buenaflor">
+            </div>
+        </div>
+    </div>
+
+    <section id="about">
+        <h1 style="font-family: Lexend; margin-bottom: 50px;">Student Profile</h1>
+        <div class="about-grid">
+            <div class="card" style="height: fit-content;">
+                <h3 style="color: var(--primary-slate); border-bottom: 2px solid var(--accent-mint); display: inline-block; padding-bottom: 5px; margin-top: 0;">Core Identity</h3>
+                <p style="margin-top: 20px;"><strong>Name:</strong> John Mark A. Buenaflor</p>
+                <p><strong>Status:</strong> 2nd Year IT Student</p>
+                <p><strong>School:</strong> Colegio de Sta. Teresa de Avila</p>
+                <p style="margin-top: 20px; font-style: italic; color: var(--secondary-slate);">
+                    "Gaining practical experience in hardware and software integration."
+                </p>
+            </div>
+
+            <div class="skills-subgrid">
+                <div class="card">
+                    <h4 style="color: var(--accent-mint); margin: 0;">UI/UX</h4>
+                    <p style="font-size: 0.85em; margin-top: 10px;">Experience in using Figma to create interactive prototypes, focusing on user-centered design for academic projects</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: var(--accent-mint); margin: 0;">IoT</h4>
+                    <p style="font-size: 0.85em; margin-top: 10px;">Hands-on application through the AlertFi project, integrating Arduino Uno and ESP8266 for smart alarm functions.</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: var(--accent-mint); margin: 0;">Database</h4>
+                    <p style="font-size: 0.85em; margin-top: 10px;">Practicing SQL management and Visual Basic .NET integration through school-based library system projects..</p>
+                </div>
+                <div class="card">
+                    <h4 style="color: var(--accent-mint); margin: 0;">Frontend</h4>
+                    <p style="font-size: 0.85em; margin-top: 10px;">Developing a solid foundation in responsive web design using clean HTML5 and modern CSS3 structures.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="btn-container">
+            <a onclick="showSection('diary')" class="btn">View Diary</a>
+        </div>
+    </section>
+
+       
+    <section id="diary">
+        <h1 style="font-family: Lexend; color: var(--primary-slate);">DIARY</h1>
+        <div style="width: 100%; max-width: 850px;">
+            <div class="card" style="border-left: 6px solid var(--accent-mint); margin-bottom: 20px; text-align: left;">
+                <span style="font-weight: 700; color: var(--accent-mint); font-size: 0.8em;">2ND SEM - #10</span>
+                <h4 style="margin: 10px 0; color: var(--primary-slate);">AlertFi & IoT Integration</h4>
+                <p style="margin: 0;">Developing a real-time fire alarm system. Focusing on SIM800L and ESP8266 to bridge the gap between physical sensors and digital notifications.</p>
+            </div>
+
+            <div class="card" style="border-left: 6px solid var(--accent-mint); margin-bottom: 20px; text-align: left;">
+                <span style="font-weight: 700; color: var(--accent-mint); font-size: 0.8em;">2ND SEM - #09</span>
+                <h4 style="margin: 10px 0; color: var(--primary-slate);">Hardware Architecture & PCB</h4>
+                <p style="margin: 0;">Learning the importance of clean hardware design from breadboard prototyping to professional PCB layouts for project stability.</p>
+            </div>
+
+            <div class="card" style="border-left: 6px solid var(--accent-mint); margin-bottom: 20px; text-align: left;">
+                <span style="font-weight: 700; color: var(--accent-mint); font-size: 0.8em;">2ND SEM - #08</span>
+                <h4 style="margin: 10px 0; color: var(--primary-slate);">Frontend Web Development</h4>
+                <p style="margin: 0;">Crafting responsive user interfaces gamit ang HTML at CSS. Sinisiguradong professional ang dating sa kahit anong screen size.</p>
+            </div>
+
+            <div class="card" style="border-left: 6px solid var(--accent-mint); margin-bottom: 20px; text-align: left;">
+                <span style="font-weight: 700; color: var(--accent-mint); font-size: 0.8em;">2ND SEM - #07</span>
+                <h4 style="margin: 10px 0; color: var(--primary-slate);">Arduino & Embedded Systems</h4>
+                <p style="margin: 0;">Sinimulan ang pag-explore sa Arduino. Isang malaking hakbang mula sa software patungong physical components.</p>
+            </div>
+
+            <div class="card" style="background: #f1f5f9; border-left: 6px solid var(--secondary-slate); margin-bottom: 20px; text-align: left;">
+                <span style="font-weight: 700; color: var(--secondary-slate); font-size: 0.8em;">1ST SEM - #06</span>
+                <h4 style="margin: 10px 0; color: var(--primary-slate);">HCI: Prototyping</h4>
+                <p style="margin: 0;">Ginamit ang Figma para sa HCI class. Nag-present ng non-functional prototype na nakatuon sa user-centered design.</p>
+            </div>
+
+            <div class="card" style="background: #f1f5f9; border-left: 6px solid var(--secondary-slate); margin-bottom: 20px; text-align: left;">
+                <span style="font-weight: 700; color: var(--secondary-slate); font-size: 0.8em;">1ST SEM - #05</span>
+                <h4 style="margin: 10px 0; color: var(--primary-slate);">Library Management System Completion</h4>
+                <p style="margin: 0;">Natapos ang Library Management System project. Matagumpay na na-implement ang search at database synchronization.</p>
+            </div>
+
+            <div class="card" style="background: #f1f5f9; border-left: 6px solid var(--secondary-slate); margin-bottom: 20px; text-align: left;">
+                <span style="font-weight: 700; color: var(--secondary-slate); font-size: 0.8em;">1ST SEM - #04</span>
+                <h4 style="margin: 10px 0; color: var(--primary-slate);">SQL Database Optimization</h4>
+                <p style="margin: 0;">Nag-refine ng database tables para sa mas efficient na data handling ng student at book records.</p>
+            </div>
+
+            <div class="card" style="background: #f1f5f9; border-left: 6px solid var(--secondary-slate); margin-bottom: 20px; text-align: left;">
+                <span style="font-weight: 700; color: var(--secondary-slate); font-size: 0.8em;">1ST SEM - #03</span>
+                <h4 style="margin: 10px 0; color: var(--primary-slate);">VB.NET CRUD Integration</h4>
+                <p style="margin: 0;">Pag-connect ng Visual Basic interface sa SQL backend. Mastering Create, Read, Update, and Delete functions.</p>
+            </div>
+
+            <div class="card" style="background: #f1f5f9; border-left: 6px solid var(--secondary-slate); margin-bottom: 20px; text-align: left;">
+                <span style="font-weight: 700; color: var(--secondary-slate); font-size: 0.8em;">1ST SEM - #02</span>
+                <h4 style="margin: 10px 0; color: var(--primary-slate);">Figma Design Systems</h4>
+                <p style="margin: 0;">Paggawa ng mga prototype design bago tumalon sa aktwal na pag-code or pagpapagana.</p>
+            </div>
+
+            <div class="card" style="background: #f1f5f9; border-left: 6px solid var(--secondary-slate); margin-bottom: 20px; text-align: left;">
+                <span style="font-weight: 700; color: var(--secondary-slate); font-size: 0.8em;">1ST SEM - #01</span>
+                <h4 style="margin: 10px 0; color: var(--primary-slate);">Start of 2nd Year Journey</h4>
+                <p style="margin: 0;">Simula ng mas malalim na pag-focus sa system development bilang 2nd year IT student.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h1 style="font-family: Lexend; color: var(--primary-slate);">Gallery</h1>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; width: 100%; max-width: 1100px;">
+            <div class="card" style="text-align: center;">
+                <img src="1.jpg" alt="Hardware" style="width: 100%; border-radius: 15px; margin-bottom: 10px; object-fit: cover; height: 200px;">
+                <p style="font-weight: 600; color: var(--secondary-slate); font-size: 0.9em;">Hardware Assembly</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <img src="2.jpg" alt="Teamwork" style="width: 100%; border-radius: 15px; margin-bottom: 10px; object-fit: cover; height: 200px;">
+                <p style="font-weight: 600; color: var(--secondary-slate); font-size: 0.9em;">Collaborative Work</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <img src="3.jpg" alt="Exhibit" style="width: 100%; border-radius: 15px; margin-bottom: 10px; object-fit: cover; height: 200px;">
+                <p style="font-weight: 600; color: var(--secondary-slate); font-size: 0.9em;">Innovation Exhibit</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <img src="4.jpg" alt="Troubleshooting" style="width: 100%; border-radius: 15px; margin-bottom: 10px; object-fit: cover; height: 200px;">
+                <p style="font-weight: 600; color: var(--secondary-slate); font-size: 0.9em;">Troubleshooting</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <img src="5.jpg" alt="Testing" style="width: 100%; border-radius: 15px; margin-bottom: 10px; object-fit: cover; height: 200px;">
+                <p style="font-weight: 600; color: var(--secondary-slate); font-size: 0.9em;">System Testing</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <img src="6.jpg" alt="Library" style="width: 100%; border-radius: 15px; margin-bottom: 10px; object-fit: cover; height: 200px;">
+                <p style="font-weight: 600; color: var(--secondary-slate); font-size: 0.9em;">Library Interface</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <img src="7.jpg" alt="Coding" style="width: 100%; border-radius: 15px; margin-bottom: 10px; object-fit: cover; height: 200px;">
+                <p style="font-weight: 600; color: var(--secondary-slate); font-size: 0.9em;">System Coding</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <img src="8.jpg" alt="Figma" style="width: 100%; border-radius: 15px; margin-bottom: 10px; object-fit: cover; height: 200px;">
+                <p style="font-weight: 600; color: var(--secondary-slate); font-size: 0.9em;">HCI Prototyping</p>
+            </div>
+            <div class="card" style="text-align: center;">
+                <img src="9.jpg" alt="PE" style="width: 100%; border-radius: 15px; margin-bottom: 10px; object-fit: cover; height: 200px;">
+                <p style="font-weight: 600; color: var(--secondary-slate); font-size: 0.9em;">PE Activity</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h1 style="font-family: Lexend; margin-bottom: 40px;">Contact Me</h1>
+        <div class="contact-list">
+            <a href="mailto:buenaflor.johnmark.amaro@gmail.com" class="contact-link">
+                <div class="card contact-card">
+                    <h4 style="color: var(--accent-mint); margin: 0;">GMAIL</h4>
+                    <p style="font-weight: 600; margin-top: 10px;">buenaflor.johnmark.amaro@gmail.com</p>
+                </div>
+            </a>
+            <a href="tel:09658114805" class="contact-link">
+                <div class="card contact-card">
+                    <h4 style="color: var(--accent-mint); margin: 0;">PHONE</h4>
+                    <p style="font-weight: 600; margin-top: 10px;">09658114805</p>
+                </div>
+            </a>
+            <a href="https://www.facebook.com/share/18Jed54MUW/?mibextid=wwXIfr" target="_blank" class="contact-link">
+                <div class="card contact-card">
+                    <h4 style="color: var(--accent-mint); margin: 0;">FACEBOOK</h4>
+                    <p style="font-weight: 600; margin-top: 10px;">John Mark A. Buenaflor</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; color: var(--secondary-slate); border-top: 1px solid var(--border-subtle); margin-top: 50px;">
+        &copy; 2026 John Mark A. Buenaflor
+    </footer>
+
+    <script>
+        function showSection(id) {
+            document.querySelectorAll('section, .container').forEach(s => s.classList.remove('active-section'));
+            document.querySelectorAll('nav a').forEach(l => l.classList.remove('active'));
+            document.getElementById(id).classList.add('active-section');
+            const link = document.getElementById('link-' + id);
+            if (link) link.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
